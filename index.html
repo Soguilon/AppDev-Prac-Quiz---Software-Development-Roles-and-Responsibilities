@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADPPDEV Reviewer — Software Development Roles Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="confetti-canvas" class="hidden" aria-hidden="true"></canvas>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">ADPPDEV</span>
+    <span class="brand-sub">Software Development Roles &amp; Responsibilities Reviewer</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================ QUIZ SCREEN ============================ -->
+  <section id="quiz-screen" aria-label="Quiz">
+
+    <div class="status-bar">
+      <div class="status-block">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-label="Questions answered">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="status-row">
+          <span id="progress-label" class="status-text">0 / 20 Answered</span>
+          <span id="question-counter" class="status-text">Question 1 of 20</span>
+        </div>
+      </div>
+
+      <div id="timer-wrap" class="timer-wrap" aria-live="polite">
+        <span class="timer-label">Remaining Time</span>
+        <span id="timer-display" class="timer-display">20:00</span>
+      </div>
+    </div>
+
+    <article id="question-card" class="question-card" aria-live="polite">
+      <p id="question-role" class="question-role"></p>
+      <h2 id="question-text" class="question-text"></h2>
+
+      <ul id="choices-list" class="choices-list" role="list" aria-label="Answer choices"></ul>
+    </article>
+
+    <nav class="nav-buttons" aria-label="Quiz navigation">
+      <button id="btn-prev" type="button" class="btn btn-secondary ripple" aria-label="Previous question">
+        &larr; Previous
+      </button>
+      <button id="btn-next" type="button" class="btn btn-primary ripple" aria-label="Next question" disabled>
+        Next &rarr;
+      </button>
+      <button id="btn-finish" type="button" class="btn btn-primary btn-finish hidden ripple" aria-label="Finish quiz" disabled>
+        Finish
+      </button>
+    </nav>
+
+    <p class="keyboard-hint">
+      Keyboard: <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> navigate &middot; <kbd>1</kbd>&ndash;<kbd>4</kbd> select answer &middot; <kbd>Enter</kbd> next
+    </p>
+  </section>
+
+  <!-- ============================ RESULT SCREEN ============================ -->
+  <section id="result-screen" class="hidden" aria-label="Quiz results">
+
+    <div class="score-summary">
+      <h2 class="score-title">Final Score</h2>
+      <div class="score-numbers">
+        <span id="score-value" class="score-value">0 / 20</span>
+        <span id="score-percent" class="score-percent">0%</span>
+      </div>
+      <p id="score-message" class="score-message"></p>
+      <button id="btn-retake" type="button" class="btn btn-primary ripple">Retake Quiz</button>
+    </div>
+
+    <h3 class="review-heading">Review</h3>
+    <div id="review-list" class="review-list"></div>
+
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
